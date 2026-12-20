@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9c9dc"><title>Happy Birthday!</title>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/animations.css"></head>
+<body>
+<div class="fx" aria-hidden="true"></div>
+<div id="progress" class="progress" hidden aria-label="Progress">
+  <span id="pPacket">📦 Packet opened</span><span id="pMem">💭 Memories 0/4</span><span id="pChal">🎯 Challenge</span><span id="pGift">🎁 Final gift</span>
+</div>
+<main>
+<!-- STAGE 1: landing -->
+<section id="s1" class="screen active">
+  <div id="landBg" class="bgphoto" role="img" aria-label="Birthday photo"></div>
+  <div class="content">
+    <h1 id="title" class="fade-up"></h1>
+    <p class="lead fade-up" style="animation-delay:.35s">Today is all about you. And guess what? I've got a little surprise waiting for you!</p>
+    <button id="revealBtn" type="button" class="btn big pulse fade-up" style="animation-delay:.7s">CLICK HERE TO REVEAL YOUR BIRTHDAY GIFT 🎁</button>
+  </div>
+</section>
+<!-- STAGE 2: Hajmola reveal -->
+<section id="s2" class="screen" hidden>
+  <h2 class="congrats">CONGRATULATIONS!!! 🎉</h2>
+  <img id="bigPack" class="bigpack" alt="A big Hajmola packet">
+  <h2 class="won">YOU WON HAJMOLA!!! 😂❤️</h2>
+  <p class="lead">Finally, a gift that matches your taste!</p>
+  <button id="openGiftBtn" type="button" class="btn big pulse">OPEN YOUR GIFT ✂️</button>
+</section>
+<!-- STAGE 3: tear the packet -->
+<section id="s3" class="screen" hidden>
+  <p id="tearHint" class="hint">Drag here to tear open your Hajmola packet!</p>
+  <div id="packet" class="packet">
+    <div class="inside"></div>
+    <div class="half bot"><img alt=""></div>
+    <div class="half top"><img alt=""></div>
+    <div id="tearZone" class="tear-zone" role="slider" aria-label="Tear the packet" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="scissor" class="scissor">✂️</span></div>
+  </div>
+  <div id="meter" class="meter" aria-hidden="true"><i id="tearBar"></i></div>
+  <button id="tearBtn" type="button" class="btn">TEAR THE PACKET!</button>
+  <div id="tabletRow" class="tablet-row"></div>
+  <p id="oops" class="oops" hidden>Oops! Looks like there are some memories hidden inside! 😂❤️</p>
+</section>
+<!-- STAGE 4: five tablets -->
+<section id="s4" class="screen" hidden>
+  <h2>Five tablets, five memories</h2>
+  <p class="lead">Tap a tablet to open it.</p>
+  <div id="tablets" class="tablets4"></div>
+  <p id="foundTxt" class="small">Memories discovered: 0/4</p>
+</section>
+<!-- STAGE 5: challenge -->
+<section id="s5" class="screen" hidden>
+  <div id="quiz">
+    <h2>WHO IS THIS? 🕵️</h2>
+    <p class="lead">Let's see how well you recognize these familiar faces!</p>
+    <div class="qmeta"><span id="qNum">1/12</span><div class="bar"><i id="qBar"></i></div></div>
+    <img id="qImg" class="cropimg" alt="Who is in this photo?">
+    <p id="qMsg" class="qmsg" aria-live="polite">&nbsp;</p>
+    <div id="opts" class="opts"></div>
+  </div>
+  <div id="done" class="done" hidden>
+    <h2>YAYYYYY!!! 🎉❤️</h2><h2>YOU DID IT!!!</h2>
+    <p class="lead">You successfully recognized all <span id="allN">12</span> memories!<br>Your final surprise is waiting...</p>
+    <p id="scoreTxt" class="score">12 / 12</p>
+    <button id="unlockBtn" type="button" class="btn big pulse">UNLOCK MY FINAL GIFT 🎁</button>
+  </div>
+</section>
+<!-- STAGE 6: finale -->
+<section id="s6" class="screen finale" hidden>
+  <div id="giftBox" class="giftbox" aria-hidden="true"><div class="glow"></div><div class="lid"></div><div class="body"></div></div>
+  <div id="reveal" class="reveal" hidden>
+    <img id="giftImg" class="giftimg" alt="Your final gift">
+    <p id="finalMsg" class="finalmsg"></p>
+    <button id="replayBtn" type="button" class="btn big">REPLAY THE ADVENTURE 🔄</button>
+  </div>
+</section>
+</main>
+
+<div id="memModal" class="modal" aria-labelledby="mcap"><div class="modal-card"><button class="x" type="button" aria-label="Close">&times;</button>
+  <img id="memImg" alt="A memory"><p id="mcap" class="msg"></p></div></div>
+<div id="secretModal" class="modal" aria-labelledby="sh"><div class="modal-card"><button class="x" type="button" aria-label="Close">&times;</button>
+  <h2 id="sh">WAITTT!!! 😏</h2><p>You found the secret tablet!</p><p>But your final surprise isn't unlocked yet.</p>
+  <p>To unlock your final gift, you'll have to complete one little challenge! 😂❤️</p>
+  <button id="acceptBtn" type="button" class="btn big">ACCEPT THE CHALLENGE 🎯</button></div></div>
+
+<script src="js/config.js"></script><script src="js/audio.js"></script>
+<script src="js/main.js"></script><script src="js/memories.js"></script><script src="js/challenge.js"></script>
+</body></html>

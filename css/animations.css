@@ -1,0 +1,19 @@
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.75}100%{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fade-up{animation:fadeUp .9s both}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 8px 22px rgba(217,178,92,.5)}50%{transform:scale(1.05);box-shadow:0 0 30px 8px rgba(255,214,110,.75)}}
+.btn.pulse{animation:pulse 2s ease-in-out infinite}.btn.pulse.fade-up{animation:fadeUp .9s .7s both,pulse 2s 1.6s ease-in-out infinite}
+@keyframes drift{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+@keyframes entrance{0%{transform:scale(0) rotate(-25deg);opacity:0}60%{transform:scale(1.18) rotate(7deg);opacity:1}80%{transform:scale(.95) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-14px) rotate(1.5deg)}}
+.bigpack{animation:entrance 1.2s cubic-bezier(.2,.9,.3,1) both,float 3.2s 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.55}}
+@keyframes drop{0%{transform:translateY(-340px) rotate(0);opacity:0}2%{opacity:1}55%{transform:translateY(0) rotate(var(--r))}70%{transform:translateY(-28px) rotate(var(--r))}85%{transform:translateY(0) rotate(var(--r))}93%{transform:translateY(-8px) rotate(var(--r))}100%{transform:translateY(0) rotate(var(--r))}}
+.tablet-row .tablet{animation:drop 1.5s cubic-bezier(.45,0,.55,1) both}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glowp{50%{filter:brightness(1.15)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.tablet.tapped{animation:tap .45s}@keyframes tap{40%{transform:scale(1.3) rotate(12deg)}}
+@keyframes zoomIn{0%{transform:scale(.2);opacity:0;filter:blur(14px)}100%{transform:scale(1);opacity:1;filter:none}}
+.heartpop{position:fixed;bottom:-30px;z-index:75;pointer-events:none;animation:rise 3.2s ease-out forwards}
